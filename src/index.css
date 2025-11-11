@@ -1,0 +1,437 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 15% 8%;
+    --foreground: 200 100% 95%;
+
+    --card: 240 12% 12%;
+    --card-foreground: 200 100% 95%;
+
+    --popover: 240 12% 12%;
+    --popover-foreground: 200 100% 95%;
+
+    --primary: 195 100% 50%;
+    --primary-foreground: 240 15% 8%;
+
+    --secondary: 270 100% 36%;
+    --secondary-foreground: 200 100% 95%;
+
+    --muted: 240 8% 20%;
+    --muted-foreground: 200 20% 70%;
+
+    --accent: 315 100% 50%;
+    --accent-foreground: 240 15% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 8% 25%;
+    --input: 240 8% 25%;
+    --ring: 195 100% 50%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 240 12% 10%;
+    --sidebar-foreground: 200 100% 95%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 240 15% 8%;
+    --sidebar-accent: 240 8% 20%;
+    --sidebar-accent-foreground: 200 100% 95%;
+    --sidebar-border: 240 8% 25%;
+    --sidebar-ring: 195 100% 50%;
+
+    /* FormVerse specific colors */
+    --formverse-blue: 195 100% 50%;
+    --formverse-indigo: 270 100% 36%;
+    --formverse-teal: 187 85% 53%;
+
+    /* FormIQ specific colors */
+    --formiq-blue: 195 100% 50%;
+    --formiq-purple: 270 100% 36%;
+  }
+
+  .light {
+    --background: 240 20% 6%;
+    --foreground: 200 100% 95%;
+
+    --card: 240 15% 10%;
+    --card-foreground: 200 100% 95%;
+
+    --popover: 240 15% 10%;
+    --popover-foreground: 200 100% 95%;
+
+    --primary: 195 100% 55%;
+    --primary-foreground: 240 15% 8%;
+
+    --secondary: 270 100% 40%;
+    --secondary-foreground: 200 100% 95%;
+
+    --muted: 240 10% 18%;
+    --muted-foreground: 200 30% 75%;
+
+    --accent: 315 100% 55%;
+    --accent-foreground: 240 15% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 10% 22%;
+    --input: 240 10% 22%;
+    --ring: 195 100% 55%;
+
+    --sidebar-background: 240 15% 8%;
+    --sidebar-foreground: 200 100% 95%;
+    --sidebar-primary: 195 100% 55%;
+    --sidebar-primary-foreground: 240 15% 8%;
+    --sidebar-accent: 240 10% 18%;
+    --sidebar-accent-foreground: 200 100% 95%;
+    --sidebar-border: 240 10% 22%;
+    --sidebar-ring: 195 100% 55%;
+  }
+}
+
+.headingfont {
+  font-family: "Phonk", sans-serif;
+}
+
+.subheadingfont {
+  font-family: "Manrope", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: radial-gradient(
+        ellipse at top,
+        rgba(0, 212, 255, 0.03) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at bottom,
+        rgba(184, 0, 255, 0.03) 0%,
+        transparent 50%
+      ),
+      linear-gradient(
+        135deg,
+        hsl(var(--background)) 0%,
+        rgba(5, 5, 8, 0.98) 100%
+      );
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .elegant-glass {
+    @apply bg-black/10 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .cyber-glass {
+    @apply elegant-glass;
+  }
+
+  .neon-border {
+    @apply relative;
+  }
+
+  .neon-border::before {
+    content: "";
+    @apply absolute -inset-0.5 bg-gradient-to-r from-cyber-blue/20 via-cyber-purple/20 to-cyber-pink/20 rounded-3xl opacity-50 blur-sm;
+  }
+
+  .elegant-button {
+    @apply relative overflow-hidden bg-gradient-to-r from-white/5 to-white/10 border border-white/20 rounded-2xl px-8 py-4 text-white/90 font-medium transition-all duration-500 hover:scale-[1.02] hover:shadow-lg;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .elegant-button:hover {
+    @apply border-white/30 text-white shadow-2xl;
+    box-shadow: 0 8px 40px rgba(0, 212, 255, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .elegant-button::before {
+    content: "";
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full transition-transform duration-1000;
+  }
+
+  .elegant-button:hover::before {
+    @apply translate-x-full;
+  }
+
+  .cyber-button {
+    @apply elegant-button;
+  }
+
+  .matrix-text {
+    font-family: "Orbitron", monospace;
+    @apply text-white/90 font-medium tracking-wide;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+
+  .elegant-glow {
+    @apply relative;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.01) 25%,
+      rgba(0, 212, 255, 0.02) 50%,
+      rgba(184, 0, 255, 0.02) 75%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+    background-size: 400% 400%;
+    animation: elegantShimmer 8s ease-in-out infinite;
+  }
+
+  @keyframes elegantShimmer {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .hologram-effect {
+    @apply elegant-glow;
+  }
+
+  .glassmorphism {
+    @apply elegant-glass;
+  }
+
+  .dark .glassmorphism {
+    @apply bg-black/20 border-white/10;
+  }
+
+  .formiq-card {
+    @apply elegant-glass relative overflow-hidden rounded-3xl p-8;
+  }
+
+  .formiq-card::before {
+    content: "";
+    @apply absolute -top-1 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent;
+  }
+
+  .dark .formiq-card::before {
+    @apply via-white/10;
+  }
+
+  .formiq-pulse {
+    @apply animate-glow-pulse bg-gradient-to-r from-white/5 to-white/10;
+  }
+
+  .elegant-grid {
+    background-image: linear-gradient(
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .cyber-grid {
+    @apply elegant-grid;
+  }
+
+  .elegant-particles::before {
+    content: "";
+    @apply absolute inset-0 pointer-events-none;
+    background-image: radial-gradient(
+        1px 1px at 30px 40px,
+        rgba(255, 255, 255, 0.1),
+        transparent
+      ),
+      radial-gradient(
+        1px 1px at 80px 90px,
+        rgba(0, 212, 255, 0.05),
+        transparent
+      ),
+      radial-gradient(
+        1px 1px at 130px 60px,
+        rgba(184, 0, 255, 0.05),
+        transparent
+      ),
+      radial-gradient(
+        1px 1px at 180px 120px,
+        rgba(255, 255, 255, 0.08),
+        transparent
+      );
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: elegantFloat 30s linear infinite;
+  }
+
+  .floating-particles::before {
+    @apply elegant-particles;
+  }
+
+  @keyframes elegantFloat {
+    0% {
+      transform: translateY(0px) translateX(0px);
+    }
+    25% {
+      transform: translateY(-10px) translateX(5px);
+    }
+    50% {
+      transform: translateY(-5px) translateX(-5px);
+    }
+    75% {
+      transform: translateY(-15px) translateX(3px);
+    }
+    100% {
+      transform: translateY(0px) translateX(0px);
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-spin-slow {
+    animation: spin 15s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .formiq-gradient-text {
+    @apply bg-gradient-to-r from-white/90 via-cyber-blue/80 to-white/90 bg-clip-text text-transparent;
+  }
+
+  .formiq-icon-bg {
+    @apply flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm;
+  }
+
+  .formiq-glass {
+    @apply elegant-glass;
+  }
+
+  .elegant-text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+      0 0 20px rgba(255, 255, 255, 0.05);
+  }
+
+  .elegant-glow-effect {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.05))
+      drop-shadow(0 0 20px rgba(0, 212, 255, 0.03));
+  }
+
+  .elegant-scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .elegant-scan-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    animation: elegantScan 3s linear infinite;
+  }
+
+  .scan-line {
+    @apply elegant-scan-line;
+  }
+
+  @keyframes elegantScan {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  .cyber-text-glow {
+    @apply elegant-text-glow;
+  }
+
+  .neon-glow {
+    @apply elegant-glow-effect;
+  }
+
+  /* Loading spinner animations */
+  @keyframes loading-progress {
+    0% {
+      transform: translateX(-100%);
+    }
+    50% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom checkbox styling */
+  .custom-checkbox .ant-checkbox-checked .ant-checkbox-inner {
+    background-color: #7a5af8;
+    border-color: #7a5af8;
+  }
+
+  .custom-checkbox .ant-checkbox-checked::after {
+    border-color: #7a5af8;
+  }
+
+  .custom-checkbox .ant-checkbox:hover .ant-checkbox-inner,
+  .custom-checkbox .ant-checkbox-input:focus + .ant-checkbox-inner {
+    border-color: #7a5af8;
+  }
+
+  .custom-checkbox .ant-checkbox-checked:hover .ant-checkbox-inner {
+    background-color: #8d6cf9;
+    border-color: #8d6cf9;
+  }
+}
+
+@keyframes gradientRotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
